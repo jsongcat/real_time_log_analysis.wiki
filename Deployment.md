@@ -1,8 +1,7 @@
 ## Required Softwares
 Please refer to [here](https://github.com/apache/incubator-metron/tree/master/metron-deployment/vagrant/full-dev-platform).
 ```
-sudo pip install ansible==2.0.0.2 
-Note: upgrade to the latest version
+$ sudo pip install ansible==2.0.0.2 
 ```
 
 ## Configuration
@@ -55,11 +54,11 @@ $ ./run.sh
 
 - Open another terminal and navigate to the target directory
 ```
-cd Documents/github/real_time_log_analysis/incubator-metron-Metron_0.2.1BETA_rc2/metron-deployment/vagrant/full-dev-platform/
+$ cd Documents/github/real_time_log_analysis/incubator-metron-Metron_0.2.1BETA_rc2/metron-deployment/vagrant/full-dev-platform/
 ```
 - Connect to VM
 ```
-vagrant ssh
+$ vagrant ssh
 ```
 - Delete the following content in '/etc/hosts'
 ```
