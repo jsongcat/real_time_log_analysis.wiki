@@ -1,0 +1,64 @@
+# Deloyment
+
+## Required Softwares
+Please refer to [here](https://github.com/apache/incubator-metron/tree/master/metron-deployment/vagrant/full-dev-platform).
+```
+sudo pip install ansible==2.0.0.2 
+Note: upgrade to the latest version
+```
+
+## Configuration
+- Modify the following content in 'Vagrantfile' 
+```
+hosts = [{
+    hostname: "node1",
+    ip: "192.168.66.121",
+    memory: “5120”,
+    cpus: 3,
+    promisc: 2  # enables promisc on the 'Nth' network interface
+}]
+```
+- Delete the following content in 'metron_full_install.yml'
+```
+- include: metron_install.yml
+  tags:
+    - metron
+```
+- Delete the following content in 'single-node-mv.yml'
+```
+# hbase_master: [HBASE_MASTER, HBASE_CLIENT]
+# hbase_slave: [HBASE_REGIONSERVER]
+
+# - hbase-env:
+#     hbase_regionserver_heapsize: 512
+#     hbase_master_heapsize: 512
+#     hbase_regionserver_xmn_max: 512
+# - hdfs-site:
+#     dfs.replication: 1
+#     dfs.namenode.checkpoint.dir: '{{ namenode_checkpoint_dir  }}'
+#     dfs.namenode.name.dir: '{{ namenode_name_dir }}'
+#     dfs.datanode.data.dir: '{{ datanode_data_dir }}'
+#     dfs.journalnode.edits.dir: '{{ journalnode_edits_dir }}'
+
+| union(hbase_slave) 
+| union(hbase_master)
+```
+
+## Installation
+- Navigate to the target directory
+```
+$ cd Documents/github/real_time_log_analysis/incubator-metron-Metron_0.2.1BETA_rc2/metron-deployment/vagrant/full-dev-platform/
+```
+- Install VM
+```
+./run.sh
+```
+
+- Open another terminal
+```
+cd Documents/github/real_time_log_analysis/incubator-metron-Metron_0.2.1BETA_rc2/metron-deployment/vagrant/full-dev-platform/
+vagrant ssh
+less /etc/hosts
+sudo vi /etc/hosts
+#127.0.0.1      node1   node1
+```
