@@ -1,5 +1,3 @@
-# Deloyment
-
 ## Required Softwares
 Please refer to [here](https://github.com/apache/incubator-metron/tree/master/metron-deployment/vagrant/full-dev-platform).
 ```
@@ -8,7 +6,7 @@ Note: upgrade to the latest version
 ```
 
 ## Configuration
-- Modify the following content in 'Vagrantfile' 
+- Modify the following content in 'vagrantfile' 
 ```
 hosts = [{
     hostname: "node1",
