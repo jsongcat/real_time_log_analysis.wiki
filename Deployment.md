@@ -51,14 +51,20 @@ $ cd Documents/github/real_time_log_analysis/incubator-metron-Metron_0.2.1BETA_r
 ```
 - Install VM
 ```
-./run.sh
+$ vagrant up
+$ ./run.sh
 ```
 
-- Open another terminal
+- Open another terminal and navigate to the target directory
 ```
 cd Documents/github/real_time_log_analysis/incubator-metron-Metron_0.2.1BETA_rc2/metron-deployment/vagrant/full-dev-platform/
+```
+- Connect to VM
+```
 vagrant ssh
-less /etc/hosts
-sudo vi /etc/hosts
+```
+- Delete the following content in '/etc/hosts'
+```
+$ sudo vi /etc/hosts
 #127.0.0.1      node1   node1
 ```
