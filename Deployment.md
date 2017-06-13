@@ -7,21 +7,30 @@ $ sudo pip install ansible==2.0.0.2
 ## Configuration
 - Modify the following content in 'vagrantfile' 
 ```
+$ cd metron-master/metron-deployment/vagrant/full-dev-platform
+```
+```
 hosts = [{
     hostname: "node1",
     ip: "192.168.66.121",
     memory: “5120”,
-    cpus: 3,
+    cpus: 2,
     promisc: 2  # enables promisc on the 'Nth' network interface
 }]
 ```
 - Delete the following content in 'metron_full_install.yml'
+```
+$ cd metron-master/metron-deployment/playbooks
+```
 ```
 - include: metron_install.yml
   tags:
     - metron
 ```
 - Delete the following content in 'single-node-mv.yml'
+```
+$ cd metron-master/metron-deployment/roles/ambari_config/vars
+```
 ```
 # hbase_master: [HBASE_MASTER, HBASE_CLIENT]
 # hbase_slave: [HBASE_REGIONSERVER]
