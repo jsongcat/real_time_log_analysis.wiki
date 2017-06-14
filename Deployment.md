@@ -58,7 +58,6 @@ $ cd Documents/github/real_time_log_analysis/incubator-metron-Metron_0.2.1BETA_r
 - Install VM
 ```
 $ vagrant up
-$ ./run.sh
 ```
 
 - Open another terminal and navigate to the target directory
